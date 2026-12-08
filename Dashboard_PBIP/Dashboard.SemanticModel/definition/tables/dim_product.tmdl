@@ -1,0 +1,44 @@
+table dim_product
+	lineageTag: 588f66f6-d28e-40dc-bb69-99c444fb7df1
+
+	column product_id
+		dataType: string
+		isKey
+		lineageTag: 61ed0cc0-1ad3-4460-a11d-c702ea499664
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column product_name
+		dataType: string
+		lineageTag: d0364e5e-c55c-41e4-8d08-d6d446ce4f21
+		summarizeBy: none
+		sourceColumn: product_name
+
+	column category
+		dataType: string
+		lineageTag: c3f42776-c10c-4e4e-afe2-915e30a7a293
+		summarizeBy: none
+		sourceColumn: category
+
+	column subcategory
+		dataType: string
+		lineageTag: c07a5e77-33aa-46b8-8e04-813873dc7547
+		summarizeBy: none
+		sourceColumn: subcategory
+
+	column brand
+		dataType: string
+		lineageTag: 4efda5f2-8c5c-48b5-b259-d4fe89ee8ff7
+		summarizeBy: none
+		sourceColumn: brand
+
+	partition dim_product_partition = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Daniel\Desktop\Projects\PowerBI_connection\the-new-data-analyst-book-main\dim_product.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"product_id", type text}, {"product_name", type text}, {"category", type text}, {"subcategory", type text}, {"brand", type text}})
+				in
+				    #"Changed Type"
+

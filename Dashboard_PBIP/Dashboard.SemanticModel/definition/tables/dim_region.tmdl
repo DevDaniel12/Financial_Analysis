@@ -1,0 +1,38 @@
+table dim_region
+	lineageTag: a6b861aa-698b-4805-8a1e-82640924ac06
+
+	column region_id
+		dataType: string
+		isKey
+		lineageTag: f2960c59-b59d-4103-a7f3-b64ad9710f45
+		summarizeBy: none
+		sourceColumn: region_id
+
+	column region
+		dataType: string
+		lineageTag: c9eac3bc-71fc-4ad1-b4f6-a9ab585b9e58
+		summarizeBy: none
+		sourceColumn: region
+
+	column country
+		dataType: string
+		lineageTag: 7818cb9c-cfe8-4c0b-9afc-308e8eee946a
+		summarizeBy: none
+		sourceColumn: country
+
+	column market
+		dataType: string
+		lineageTag: a88fdd54-610e-412f-a8a2-7f50bd2c3c38
+		summarizeBy: none
+		sourceColumn: market
+
+	partition dim_region_partition = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Daniel\Desktop\Projects\PowerBI_connection\the-new-data-analyst-book-main\dim_region.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"region_id", type text}, {"region", type text}, {"country", type text}, {"market", type text}})
+				in
+				    #"Changed Type"
+

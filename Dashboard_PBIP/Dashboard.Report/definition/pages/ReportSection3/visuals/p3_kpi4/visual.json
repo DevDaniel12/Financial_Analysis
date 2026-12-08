@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p3_kpi4",
+  "position": {
+    "x": 965,
+    "y": 82,
+    "z": 600,
+    "height": 110,
+    "width": 295
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_sales"
+                    }
+                  },
+                  "Property": "Avg Units per Order"
+                }
+              },
+              "queryRef": "fact_sales.Avg Units per Order"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

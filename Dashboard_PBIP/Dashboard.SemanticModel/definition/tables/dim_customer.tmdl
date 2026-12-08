@@ -1,0 +1,44 @@
+table dim_customer
+	lineageTag: 2e98b3fe-e225-47cf-b9b4-c293be432ba7
+
+	column customer_id
+		dataType: string
+		isKey
+		lineageTag: 04437c59-59c6-4ac0-8a5b-9d1005f34ebb
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column customer_name
+		dataType: string
+		lineageTag: fa0264e6-00bb-4f7a-b6a7-93f647d03891
+		summarizeBy: none
+		sourceColumn: customer_name
+
+	column age_group
+		dataType: string
+		lineageTag: 992777f3-976d-4bfc-8524-347a282cfd45
+		summarizeBy: none
+		sourceColumn: age_group
+
+	column gender
+		dataType: string
+		lineageTag: d97e3f55-225c-48fb-9a88-47d482dd16fc
+		summarizeBy: none
+		sourceColumn: gender
+
+	column customer_type
+		dataType: string
+		lineageTag: 143c88f9-d91a-454d-ae92-5b97639e15dc
+		summarizeBy: none
+		sourceColumn: customer_type
+
+	partition dim_customer_partition = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Daniel\Desktop\Projects\PowerBI_connection\the-new-data-analyst-book-main\dim_customer.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"customer_id", type text}, {"customer_name", type text}, {"age_group", type text}, {"gender", type text}, {"customer_type", type text}})
+				in
+				    #"Changed Type"
+

@@ -1,0 +1,184 @@
+table fact_sales
+	lineageTag: 0b7cf9b7-31d7-4e45-8558-cd509d06090e
+
+	/// Total sales revenue
+	measure 'Total Revenue' = SUM('fact_sales'[revenue])
+		formatString: $#,0
+		displayFolder: 01. Revenue & Volume
+		lineageTag: 2ef92864-c756-43f0-bc49-6f66648f1588
+
+	/// Total quantity of units sold
+	measure 'Total Units Sold' = SUM('fact_sales'[quantity])
+		formatString: #,0
+		displayFolder: 01. Revenue & Volume
+		lineageTag: eb253305-b4ad-4354-9010-85aaac0790dc
+
+	/// Total number of sales transactions
+	measure 'Total Orders' = COUNTROWS('fact_sales')
+		formatString: #,0
+		displayFolder: 01. Revenue & Volume
+		lineageTag: c8274ec3-bfa6-4185-b725-9ae6d14a888a
+
+	/// Average revenue per order
+	measure 'Average Order Value' = DIVIDE([Total Revenue], [Total Orders], 0)
+		formatString: $#,0.00
+		displayFolder: 01. Revenue & Volume
+		lineageTag: babbbab5-bf66-4d99-b6b8-8822efe801bd
+
+	/// Average units sold per order
+	measure 'Avg Units per Order' = DIVIDE([Total Units Sold], [Total Orders], 0)
+		formatString: 0.00
+		displayFolder: 01. Revenue & Volume
+		lineageTag: aef59531-97c7-4e08-9bca-f97b619c7eca
+
+	/// Weighted average unit selling price
+	measure 'Average Unit Price' = DIVIDE([Total Revenue], [Total Units Sold], 0)
+		formatString: $#,0.00
+		displayFolder: 01. Revenue & Volume
+		lineageTag: b61a2318-17c3-400e-9ad2-7adc6f11536a
+
+	/// Total cost of goods sold (quantity * unit cost)
+	measure 'Total Cost' = SUMX('fact_sales', 'fact_sales'[quantity] * 'fact_sales'[cost])
+		formatString: $#,0
+		displayFolder: 02. Cost & Profitability
+		lineageTag: dfff5f4b-500d-4bea-b2ee-358e10100ce1
+
+	/// Gross profit (Total Revenue minus Total Cost)
+	measure 'Total Profit' = [Total Revenue] - [Total Cost]
+		formatString: $#,0
+		displayFolder: 02. Cost & Profitability
+		lineageTag: 94c42ea0-51e9-49e5-85c6-199e8e1a3faa
+
+	/// Gross profit margin percentage
+	measure 'Profit Margin %' = DIVIDE([Total Profit], [Total Revenue], 0)
+		formatString: 0.0%
+		displayFolder: 02. Cost & Profitability
+		lineageTag: d4cc8e37-e624-4281-9ca0-06e432084f54
+
+	/// Average gross profit per order
+	measure 'Profit per Order' = DIVIDE([Total Profit], [Total Orders], 0)
+		formatString: $#,0.00
+		displayFolder: 02. Cost & Profitability
+		lineageTag: b8dc32b6-55a4-4643-8a0c-5e5f28b6137b
+
+	/// Total revenue for the same period in the prior year
+	measure 'Revenue PY' = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR('dim_date'[full_date]))
+		formatString: $#,0
+		displayFolder: 03. Time Intelligence
+		lineageTag: d863baa3-73ef-4814-a5fc-f8b29e35277e
+
+	/// Year-over-year revenue variance
+	measure 'Revenue YoY' = [Total Revenue] - [Revenue PY]
+		formatString: +$#,0;-$#,0;$0
+		displayFolder: 03. Time Intelligence
+		lineageTag: 3d967eec-68f1-4377-8c7d-f63a5d0b5dce
+
+	/// Year-over-year revenue growth percentage
+	measure 'Revenue YoY %' = DIVIDE([Revenue YoY], [Revenue PY], 0)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03. Time Intelligence
+		lineageTag: 862d4e7b-20f4-4877-82f6-fcbde6d5424b
+
+	/// Total profit for the same period in the prior year
+	measure 'Profit PY' = CALCULATE([Total Profit], SAMEPERIODLASTYEAR('dim_date'[full_date]))
+		formatString: $#,0
+		displayFolder: 03. Time Intelligence
+		lineageTag: d242cd68-8c50-479c-8e7b-484570ee6de6
+
+	/// Year-over-year profit growth percentage
+	measure 'Profit YoY %' = DIVIDE([Total Profit] - [Profit PY], [Profit PY], 0)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03. Time Intelligence
+		lineageTag: 2b41b696-fe80-494d-b54e-b8b3d80224c8
+
+	/// Count of distinct purchasing customers
+	measure 'Active Customers' = DISTINCTCOUNT('fact_sales'[customer_id])
+		formatString: #,0
+		displayFolder: 04. Customer & Mix
+		lineageTag: 5143fd8e-7054-4d6a-804b-45263f3aa6e0
+
+	/// Average revenue generated per active customer
+	measure 'Revenue per Customer' = DIVIDE([Total Revenue], [Active Customers], 0)
+		formatString: $#,0.00
+		displayFolder: 04. Customer & Mix
+		lineageTag: adaf9ff1-6da7-4daf-aa79-b6417a6f6f14
+
+	/// Count of distinct products sold
+	measure 'Active Products' = DISTINCTCOUNT('fact_sales'[product_id])
+		formatString: #,0
+		displayFolder: 04. Customer & Mix
+		lineageTag: 38e3d7a4-3214-4bf8-8b0b-32db9b2aad20
+
+	column sale_id
+		dataType: int64
+		isKey
+		lineageTag: 775c92e3-8ddf-49ab-a48d-18cc15e4c2e9
+		summarizeBy: none
+		sourceColumn: sale_id
+
+	column date_id
+		dataType: int64
+		isHidden
+		lineageTag: 5720291b-52b3-4310-b29e-220a6d058b97
+		summarizeBy: none
+		sourceColumn: date_id
+
+	column product_id
+		dataType: string
+		isHidden
+		lineageTag: 40de75c9-92af-4891-83a2-eb81342e17fc
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column customer_id
+		dataType: string
+		isHidden
+		lineageTag: 7018e2ec-d52f-450e-adff-e1b4eaa7989a
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column region_id
+		dataType: string
+		isHidden
+		lineageTag: 05684d6e-8b79-4b33-aa6a-247b0081bf08
+		summarizeBy: none
+		sourceColumn: region_id
+
+	column quantity
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7fa494dd-4898-4f2e-b262-5e6d38a4d3c0
+		summarizeBy: sum
+		sourceColumn: quantity
+
+	column unit_price
+		dataType: double
+		formatString: $#,0.00
+		lineageTag: d91b6441-148b-47c2-a1cc-24dadd629f60
+		summarizeBy: average
+		sourceColumn: unit_price
+
+	column cost
+		dataType: double
+		formatString: $#,0.00
+		lineageTag: 51ddbdad-8a76-4ead-b050-ce36fd0ea963
+		summarizeBy: average
+		sourceColumn: cost
+
+	column revenue
+		dataType: double
+		formatString: $#,0.00
+		lineageTag: d03b9128-cfee-4f88-9f17-d75c36132a7e
+		summarizeBy: sum
+		sourceColumn: revenue
+
+	partition fact_sales_partition = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Daniel\Desktop\Projects\PowerBI_connection\the-new-data-analyst-book-main\fact_sales.csv"),[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"sale_id", Int64.Type}, {"date_id", Int64.Type}, {"product_id", type text}, {"customer_id", type text}, {"region_id", type text}, {"quantity", Int64.Type}, {"unit_price", type number}, {"cost", type number}, {"revenue", type number}})
+				in
+				    #"Changed Type"
+

@@ -1,0 +1,80 @@
+table dim_date
+	lineageTag: edf51847-1808-4eb5-9987-9f64a87300c8
+	dataCategory: Time
+
+	column date_id
+		dataType: int64
+		isKey
+		lineageTag: 32c4394f-0bdf-4b74-9cd3-b3255e8dc410
+		summarizeBy: none
+		sourceColumn: date_id
+
+	column full_date
+		dataType: dateTime
+		isUnique
+		formatString: Short Date
+		lineageTag: 8722e137-c28d-4099-a818-a6a379d28198
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		lineageTag: 32711598-5660-4734-b8ed-9516f0095937
+		summarizeBy: none
+		sourceColumn: year
+
+	column month
+		dataType: int64
+		lineageTag: 77fa7a7d-cbea-44d2-99d8-85ca98ce93db
+		summarizeBy: none
+		sourceColumn: month
+
+	column month_name
+		dataType: string
+		lineageTag: dd5f2a8e-3bbe-4461-a5d2-25ec6e831824
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month
+
+	column quarter
+		dataType: string
+		lineageTag: 2d6021b9-0e67-4c49-8f0e-5a6cabbf6f59
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column day
+		dataType: int64
+		lineageTag: 645a48d6-2fca-4673-b10d-3b8e42622dfc
+		summarizeBy: none
+		sourceColumn: day
+
+	column day_of_week
+		dataType: string
+		lineageTag: 924af5e9-9eb5-458d-a9a0-c44a6b37499f
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+	column week_of_year
+		dataType: int64
+		lineageTag: 053ea256-6813-45d5-b999-5ee8fdcdc32e
+		summarizeBy: none
+		sourceColumn: week_of_year
+
+	column is_weekend
+		dataType: boolean
+		lineageTag: 2797f75b-c920-4459-a3bb-245b475511b5
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	partition dim_date_partition = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Daniel\Desktop\Projects\PowerBI_connection\the-new-data-analyst-book-main\dim_date.csv"),[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date_id", Int64.Type}, {"full_date", type date}, {"year", Int64.Type}, {"month", Int64.Type}, {"month_name", type text}, {"quarter", type text}, {"day", Int64.Type}, {"day_of_week", type text}, {"week_of_year", Int64.Type}, {"is_weekend", type logical}})
+				in
+				    #"Changed Type"
+

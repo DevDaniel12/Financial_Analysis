@@ -1,0 +1,20 @@
+model ExecutiveSalesDB
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DaxQueryView_Desktop","DevMode"]
+
+annotation PBI_QueryOrder = ["fact_sales","dim_date","dim_product","dim_customer","dim_region"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+ref table fact_sales
+ref table dim_date
+ref table dim_product
+ref table dim_customer
+ref table dim_region
+
