@@ -1,0 +1,19 @@
+model FinancialRiskDB
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+annotation PBI_QueryOrder = ["FinancialRisk"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+ref table FinancialRisk
+ref table DateTableTemplate_73ef8749-47ca-4b4f-88de-88d2a52e196a
+ref table LocalDateTable_c1694496-5e7a-40d1-a0c7-3db479dc6a4b
+ref table LocalDateTable_d7e17272-169f-4b30-8d07-ed5a77951180
+

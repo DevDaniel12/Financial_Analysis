@@ -1,0 +1,10 @@
+# Power BI Project (.pbip) local/cache files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/*.abf
+*.pbix
+
+# Unrelated folders in workspace
+the-new-data-analyst-book-main/
+ExecutiveDashboard_PBIP/
+semantic_model/

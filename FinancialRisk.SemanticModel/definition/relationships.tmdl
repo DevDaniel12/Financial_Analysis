@@ -1,0 +1,10 @@
+relationship c705449d-1abf-4fa9-a782-4532b03ef95c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FinancialRisk.Loan_Start_Date
+	toColumn: LocalDateTable_c1694496-5e7a-40d1-a0c7-3db479dc6a4b.Date
+
+relationship c9bd0496-273d-444d-91eb-421d195485cb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FinancialRisk.Loan_End_Date
+	toColumn: LocalDateTable_d7e17272-169f-4b30-8d07-ed5a77951180.Date
+
